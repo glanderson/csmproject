@@ -1,0 +1,1000 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>CSM Portfolio Strategy | incident.io</title> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"> <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"> <style> :root { --primary: #6366f1; --primary-dark: #4f46e5; --success: #10b981; --warning: #f59e0b; --danger: #ef4444; --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb; --gray-300: #d1d5db; --gray-600: #4b5563; --gray-800: #1f2937; --gray-900: #111827; --white: #ffffff; }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.6;
+        color: var(--gray-800);
+        background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 100%);
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: var(--white);
+        padding: 60px 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .header h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .header .subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        font-weight: 500;
+    }
+
+    /* Navigation */
+    .nav {
+        background: var(--white);
+        padding: 15px 0;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .nav-content {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .nav a {
+        color: var(--gray-600);
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+    }
+
+    .nav a:hover {
+        background: var(--gray-100);
+        color: var(--primary);
+    }
+
+    /* Summary Cards */
+    .summary-section {
+        padding: 60px 0;
+        background: var(--white);
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .summary-card {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: var(--white);
+        padding: 30px;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        transition: transform 0.3s ease;
+    }
+
+    .summary-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .summary-card i {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        opacity: 0.9;
+    }
+
+    .summary-card .number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+
+    .summary-card .label {
+        font-size: 1rem;
+        opacity: 0.9;
+        font-weight: 500;
+    }
+
+    /* Section */
+    .section {
+        padding: 60px 0;
+        background: var(--white);
+        margin-bottom: 20px;
+    }
+
+    .section:nth-child(even) {
+        background: var(--gray-50);
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+        font-size: 1.2rem;
+        color: var(--gray-600);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* Framework Cards */
+    .framework-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+
+    .framework-card {
+        background: var(--white);
+        padding: 25px;
+        border-radius: 12px;
+        border-left: 4px solid var(--primary);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+    }
+
+    .framework-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .framework-percentage {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 10px;
+    }
+
+    .framework-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--gray-900);
+    }
+
+    .framework-desc {
+        color: var(--gray-600);
+        font-size: 0.95rem;
+    }
+
+    /* Tier Sections */
+    .tier-container {
+        display: grid;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .tier-section {
+        background: var(--white);
+        border-radius: 16px;
+        padding: 35px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        border-top: 4px solid;
+    }
+
+    .tier-high { 
+        border-top-color: var(--danger);
+        background: linear-gradient(135deg, #fef2f2 0%, var(--white) 100%);
+    }
+    .tier-medium { 
+        border-top-color: var(--warning);
+        background: linear-gradient(135deg, #fffbeb 0%, var(--white) 100%);
+    }
+    .tier-low { 
+        border-top-color: var(--success);
+        background: linear-gradient(135deg, #f0fdf4 0%, var(--white) 100%);
+    }
+
+    .tier-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .tier-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+
+    .tier-high .tier-title { color: var(--danger); }
+    .tier-medium .tier-title { color: var(--warning); }
+    .tier-low .tier-title { color: var(--success); }
+
+    .tier-meta {
+        background: rgba(255,255,255,0.8);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--gray-600);
+    }
+
+    /* Tables */
+    .table-container {
+        overflow-x: auto;
+        margin: 25px 0;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--white);
+        font-size: 0.95rem;
+    }
+
+    th, td {
+        padding: 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--gray-200);
+    }
+
+    th {
+        background: var(--gray-50);
+        font-weight: 600;
+        color: var(--gray-800);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    tr:hover {
+        background: var(--gray-50);
+    }
+
+    .customer-name {
+        font-weight: 600;
+        color: var(--gray-900);
+    }
+
+    .arr-value {
+        font-weight: 600;
+        color: var(--success);
+    }
+
+    .health-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .health-green {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .health-yellow {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .health-red {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    /* Activities */
+    .activities-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin: 25px 0;
+    }
+
+    .activity-card {
+        background: var(--white);
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 3px solid var(--primary);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .activity-title {
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: var(--gray-900);
+        font-size: 1.1rem;
+    }
+
+    .activity-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .activity-list li {
+        padding: 8px 0;
+        padding-left: 25px;
+        position: relative;
+        color: var(--gray-600);
+    }
+
+    .activity-list li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--primary);
+        font-weight: bold;
+    }
+
+    /* Metrics */
+    .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin: 40px 0;
+    }
+
+    .metric-card {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        border-top: 3px solid var(--primary);
+        transition: transform 0.3s ease;
+    }
+
+    .metric-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .metric-card h4 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: var(--gray-900);
+    }
+
+    .metric-card ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .metric-card li {
+        padding: 8px 0;
+        color: var(--gray-600);
+        border-bottom: 1px solid var(--gray-100);
+    }
+
+    .metric-card li:last-child {
+        border-bottom: none;
+    }
+
+    /* Rationale */
+    .rationale-content {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: var(--white);
+        padding: 40px;
+        border-radius: 16px;
+        margin: 40px 0;
+    }
+
+    .rationale-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .rationale-list {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+    }
+
+    .rationale-list li {
+        padding: 15px 0;
+        padding-left: 30px;
+        position: relative;
+        font-weight: 500;
+    }
+
+    .rationale-list li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--success);
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    /* Footer */
+    .footer {
+        background: var(--gray-900);
+        color: var(--white);
+        padding: 40px 0;
+        text-align: center;
+    }
+
+    .footer p {
+        opacity: 0.8;
+        font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .header h1 {
+            font-size: 2rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+        }
+        
+        .summary-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .tier-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .framework-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .nav-content {
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        table {
+            font-size: 0.85rem;
+        }
+        
+        th, td {
+            padding: 12px 8px;
+        }
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .section {
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Smooth scrolling */
+    html {
+        scroll-behavior: smooth;
+    }
+</style>
+</head> <body> <header class="header"> <div class="container"> <div class="header-content"> <h1>CSM Portfolio Strategy</h1> <div class="subtitle">Commercial CSM Assignment - incident.io</div> </div> </div> </header>
+<nav class="nav">
+    <div class="container">
+        <div class="nav-content">
+            <a href="#overview">Overview</a>
+            <a href="#framework">Framework</a>
+            <a href="#strategy">Strategy</a>
+            <a href="#metrics">Metrics</a>
+            <a href="#rationale">Rationale</a>
+        </div>
+    </div>
+</nav>
+
+<section id="overview" class="summary-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Portfolio Overview</h2>
+            <p class="section-subtitle">A comprehensive strategy focusing on the biggest risks and opportunities first</p>
+        </div>
+        
+        <div class="summary-grid">
+            <div class="summary-card">
+                <i class="fas fa-users"></i>
+                <div class="number">25</div>
+                <div class="label">Total Customers</div>
+            </div>
+            <div class="summary-card">
+                <i class="fas fa-dollar-sign"></i>
+                <div class="number">$859k</div>
+                <div class="label">Total ARR</div>
+            </div>
+            <div class="summary-card">
+                <i class="fas fa-layer-group"></i>
+                <div class="number">3</div>
+                <div class="label">Engagement Tiers</div>
+            </div>
+            <div class="summary-card">
+                <i class="fas fa-target"></i>
+                <div class="number">Focus</div>
+                <div class="label">Risk & Opportunity Driven</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="framework" class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> Prioritization Framework</h2>
+            <p class="section-subtitle">Each customer is scored on four key factors to determine engagement level</p>
+        </div>
+        
+        <div class="framework-grid">
+            <div class="framework-card">
+                <div class="framework-percentage">30%</div>
+                <div class="framework-title">Revenue Size</div>
+                <div class="framework-desc">Bigger customers get more attention</div>
+            </div>
+            <div class="framework-card">
+                <div class="framework-percentage">30%</div>
+                <div class="framework-title">Health Risk</div>
+                <div class="framework-desc">Red/Yellow customers need help now</div>
+            </div>
+            <div class="framework-card">
+                <div class="framework-percentage">25%</div>
+                <div class="framework-title">Growth Potential</div>
+                <div class="framework-desc">High usage + big teams = expansion ready</div>
+            </div>
+            <div class="framework-card">
+                <div class="framework-percentage">15%</div>
+                <div class="framework-title">Renewal Timing</div>
+                <div class="framework-desc">Customers renewing soon need focus</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="strategy" class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-bullseye"></i> Three-Tier Engagement Strategy</h2>
+        </div>
+
+        <div class="tier-container">
+            <div class="tier-section tier-high">
+                <div class="tier-header">
+                    <div class="tier-title">🔴 HIGH-TOUCH</div>
+                    <div class="tier-meta">8 customers (32%) • Weekly/bi-weekly contact</div>
+                </div>
+
+                <h4 style="margin-bottom: 20px; font-size: 1.2rem; color: var(--danger);">Top Priority Customers</h4>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>ARR</th>
+                                <th>Health</th>
+                                <th>Why High Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="customer-name">Williams-Wilson</td>
+                                <td class="arr-value">$327k</td>
+                                <td><span class="health-badge health-green">Green</span></td>
+                                <td>Biggest customer, renews in 6 months</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Bates-Smith</td>
+                                <td class="arr-value">$80k</td>
+                                <td><span class="health-badge health-yellow">Yellow</span></td>
+                                <td>High ARR, health declining</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Oneal Ltd</td>
+                                <td class="arr-value">$116k</td>
+                                <td><span class="health-badge health-green">Green</span></td>
+                                <td>High ARR, no executive contact</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Walker LLC</td>
+                                <td class="arr-value">$4k</td>
+                                <td><span class="health-badge health-red">Red</span></td>
+                                <td>At risk, strategic relationship</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Anderson-Oconnor</td>
+                                <td class="arr-value">$11k</td>
+                                <td><span class="health-badge health-red">Red</span></td>
+                                <td>At risk but growing fast</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Nunez, Grant and Andrews</td>
+                                <td class="arr-value">$23k</td>
+                                <td><span class="health-badge health-yellow">Yellow</span></td>
+                                <td>High usage, near renewal</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Moore-Baker</td>
+                                <td class="arr-value">$41k</td>
+                                <td><span class="health-badge health-yellow">Yellow</span></td>
+                                <td>Strong growth momentum</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Boyd and Sons</td>
+                                <td class="arr-value">$22k</td>
+                                <td><span class="health-badge health-yellow">Yellow</span></td>
+                                <td>Onboarding stage</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-title">Key Activities</div>
+                    <ul class="activity-list">
+                        <li>Weekly check-ins for Red health customers</li>
+                        <li>Quarterly business reviews for $50k+ accounts</li>
+                        <li>Expansion planning for high-usage customers</li>
+                        <li>Executive sponsor meetings</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tier-section tier-medium">
+                <div class="tier-header">
+                    <div class="tier-title">🟡 MEDIUM-TOUCH</div>
+                    <div class="tier-meta">10 customers (40%) • Monthly contact</div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>ARR</th>
+                                <th>Health</th>
+                                <th>Focus Area</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="customer-name">Dean-Hernandez</td>
+                                <td class="arr-value">$35k</td>
+                                <td><span class="health-badge health-yellow">Yellow</span></td>
+                                <td>Growth potential</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Johnson, Wagner and Williams</td>
+                                <td class="arr-value">$31k</td>
+                                <td><span class="health-badge health-yellow">Yellow</span></td>
+                                <td>Growth potential</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Davis and Sons</td>
+                                <td class="arr-value">$9k</td>
+                                <td><span class="health-badge health-yellow">Yellow</span></td>
+                                <td>93% usage - expansion ready</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Hall-Morris</td>
+                                <td class="arr-value">$28k</td>
+                                <td><span class="health-badge health-green">Green</span></td>
+                                <td>94% usage - expansion ready</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Martinez, Le and Henry</td>
+                                <td class="arr-value">$9k</td>
+                                <td><span class="health-badge health-yellow">Yellow</span></td>
+                                <td>Renews in 6 months</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Mcclain, Miller and Henderson</td>
+                                <td class="arr-value">$1k</td>
+                                <td><span class="health-badge health-red">Red</span></td>
+                                <td>Health recovery</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Espinoza-Williams</td>
+                                <td class="arr-value">$19k</td>
+                                <td><span class="health-badge health-green">Green</span></td>
+                                <td>Growth potential</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Beasley Group</td>
+                                <td class="arr-value">$13k</td>
+                                <td><span class="health-badge health-yellow">Yellow</span></td>
+                                <td>Stabilize health</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Jones PLC</td>
+                                <td class="arr-value">$12k</td>
+                                <td><span class="health-badge health-yellow">Yellow</span></td>
+                                <td>Onboarding success</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Arnold Ltd</td>
+                                <td class="arr-value">$2k</td>
+                                <td><span class="health-badge health-green">Green</span></td>
+                                <td>Strong momentum</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-title">Key Activities</div>
+                    <ul class="activity-list">
+                        <li>Monthly check-ins</li>
+                        <li>Product adoption help</li>
+                        <li>Renewal prep 90 days out</li>
+                        <li>Growth opportunity identification</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tier-section tier-low">
+                <div class="tier-header">
+                    <div class="tier-title">🟢 LOW-TOUCH</div>
+                    <div class="tier-meta">7 customers (28%) • Automated nurture</div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>ARR</th>
+                                <th>Health</th>
+                                <th>Approach</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="customer-name">Schwartz, Harris and Dennis</td>
+                                <td class="arr-value">$14k</td>
+                                <td><span class="health-badge health-green">Green</span></td>
+                                <td>95% usage - automated upsell</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Thomas, Mitchell and Garza</td>
+                                <td class="arr-value">$17k</td>
+                                <td><span class="health-badge health-green">Green</span></td>
+                                <td>Quarterly check-ins</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Larson, Wells and West</td>
+                                <td class="arr-value">$15k</td>
+                                <td><span class="health-badge health-yellow">Yellow</span></td>
+                                <td>Automated health monitoring</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Castillo Group</td>
+                                <td class="arr-value">$8k</td>
+                                <td><span class="health-badge health-yellow">Yellow</span></td>
+                                <td>Renewal automation</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Davis, Smith and Garcia</td>
+                                <td class="arr-value">$9k</td>
+                                <td><span class="health-badge health-yellow">Yellow</span></td>
+                                <td>Automated health monitoring</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Davis-Gonzalez</td>
+                                <td class="arr-value">$5k</td>
+                                <td><span class="health-badge health-green">Green</span></td>
+                                <td>Quarterly check-ins</td>
+                            </tr>
+                            <tr>
+                                <td class="customer-name">Padilla, Davis and Mccarty</td>
+                                <td class="arr-value">$9k</td>
+                                <td><span class="health-badge health-green">Green</span></td>
+                                <td>Automated quarterly check-ins</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-title">Key Activities</div>
+                    <ul class="activity-list">
+                        <li>Quarterly automated emails</li>
+                        <li>Self-service resources</li>
+                        <li>Automated renewal reminders</li>
+                        <li>Usage-triggered outreach</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="metrics" class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> Success Metrics</h2>
+            <p class="section-subtitle">Clear KPIs for each engagement tier to measure impact</p>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h4>High-Touch Goals</h4>
+                <ul>
+                    <li>Keep renewals above 95%</li>
+                    <li>Grow revenue by 10%</li>
+                </ul>
+            </div>
+            <div class="metric-card">
+                <h4>Medium-Touch Goals</h4>
+                <ul>
+                    <li>Keep health scores stable</li>
+                    <li>Identify 3 expansion opportunities</li>
+                </ul>
+            </div>
+            <div class="metric-card">
+                <h4>Low-Touch Goals</h4>
+                <ul>
+                    <li>100% renewal rate through automation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="rationale" class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> Strategic Rationale</h2>
+        </div>
+
+        <div class="rationale-content">
+            <div class="rationale-title">Why This Framework Works</div>
+            <ul class="rationale-list">
+                <li>Save the customers at risk first</li>
+                <li>Grow the customers ready to expand</li>
+                <li>Automate everything else</li>
+                <li>Focus time where it makes the biggest impact</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <h3 style="font-size: 1.5rem; margin-bottom: 25px; color: var(--gray-900);">Key Growth Opportunities Identified</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Opportunity</th>
+                            <th>Reasoning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="customer-name">Davis and Sons</td>
+                            <td><strong style="color: var(--success);">Expand Now</strong></td>
+                            <td>93% seat usage, 109 engineers</td>
+                        </tr>
+                        <tr>
+                            <td class="customer-name">Hall-Morris</td>
+                            <td><strong style="color: var(--warning);">Upsell Ready</strong></td>
+                            <td>94% usage, high satisfaction</td>
+                        </tr>
+                        <tr>
+                            <td class="customer-name">Walker LLC</td>
+                            <td><strong style="color: var(--danger);">Huge Potential</strong></td>
+                            <td>450 engineers, only using 42 seats</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="background: var(--gray-50); padding: 30px; border-radius: 12px; margin-top: 40px; text-align: center;">
+            <p style="font-size: 1.1rem; color: var(--gray-700); font-style: italic; margin: 0;">
+                This framework ensures maximum impact by prioritizing resources where they matter most: 
+                <strong>saving at-risk customers and growing expansion-ready accounts.</strong>
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 CSM Portfolio Strategy | Created for incident.io Commercial CSM Assignment</p>
+    </div>
+</footer>
+
+<script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Add scroll effect to navigation
+    window.addEventListener('scroll', function() {
+        const nav = document.querySelector('.nav');
+        if (window.scrollY > 100) {
+            nav.style.background = 'rgba(255, 255, 255, 0.95)';
+            nav.style.backdropFilter = 'blur(10px)';
+        } else {
+            nav.style.background = 'var(--white)';
+            nav.style.backdropFilter = 'none';
+        }
+    });
+
+    // Animate cards on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.tier-section, .framework-card, .metric-card').forEach(card => {
+        observer.observe(card);
+    });
+</script>
+</body> </html>
